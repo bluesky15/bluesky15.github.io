@@ -1,0 +1,20 @@
+name = "hellor-rust"
+main = "build/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+# Deployed triggers:
+#   https://hellor-rust.lalit143-er.workers.dev/hellor  (workers_dev)
+#   https://onlinelkb.in/hellor                          (custom route below)
+# NOTE: top-level keys (like routes) must come before any [table] in TOML --
+# after [build], `routes` would be parsed as build.routes and ignored.
+# hellor* is more specific than the JS worker's hello* (../worker/wrangler.toml),
+# so /hellor goes to Rust while /hello, /login, ... stay on the JS worker.
+routes = [
+  { pattern = "onlinelkb.in/hellor*", zone_name = "onlinelkb.in" },
+]
+
+# Requires once: cargo install worker-build@^0.9
+# (worker-build compiles Rust -> Wasm and emits build/index.js, see README.md)
+[build]
+command = "worker-build --release"

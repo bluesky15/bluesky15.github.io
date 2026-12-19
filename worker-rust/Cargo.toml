@@ -1,0 +1,18 @@
+[package]
+name = "hellor-rust"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+worker = "0.9"
+worker-macros = "0.9"
+
+# Per Cloudflare Rust docs: lto + codegen-units=1 for size.
+# Do NOT set strip = true (removes target_features used by wasm-bindgen).
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
