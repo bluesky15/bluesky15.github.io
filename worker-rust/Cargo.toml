@@ -9,6 +9,8 @@ crate-type = ["cdylib"]
 [dependencies]
 worker = "0.9"
 worker-macros = "0.9"
+hmac = "0.12"
+sha2 = "0.10"
 
 # Per Cloudflare Rust docs: lto + codegen-units=1 for size.
 # Do NOT set strip = true (removes target_features used by wasm-bindgen).

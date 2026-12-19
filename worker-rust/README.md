@@ -7,11 +7,30 @@ Standalone Rust Worker (separate from the JS worker in `../worker`).
 ```text
 Hello World!
 I am from Rust.
+Logged in as: <username>
 Current date and time (UTC): 2026-12-19 09:02:03 UTC
 Epoch milliseconds: 1766133723000
 ```
 
 `/hello` is an alias in this worker. All other paths return 404.
+
+## Auth
+
+`/hellor` is gated exactly like the JS worker's `/hello`: it requires the
+`lkb_session` cookie issued by `onlinelkb.in/login` (HMAC-SHA256 signed,
+see `src/auth.rs`, mirroring `readSession` in `../worker/src/index.js`).
+Without a valid cookie it returns `302` to `/login` on the same origin.
+Both workers must share the same `SESSION_SECRET`:
+
+```sh
+# set the SAME value on both workers (rotating invalidates existing sessions;
+# users must log in again at https://onlinelkb.in/login)
+npx wrangler secret put SESSION_SECRET                  # hellor-rust (this dir)
+npx wrangler secret put SESSION_SECRET --name onlinelkb-login
+```
+
+Local `wrangler dev` without a `.dev.vars` secret falls back to
+`local-dev-secret`, same as the JS worker.
 
 ## Prerequisites (once)
 
@@ -34,7 +53,7 @@ curl http://localhost:8787/hellor
 npx wrangler deploy
 ```
 
-Deployed (worker `hellor-rust`, version `69e275c7-7a2d-4a22-9d22-c278f52075af`):
+Deployed (worker `hellor-rust`, version `b334961f-ee00-4c9f-8d32-c460810b5e10`, auth-gated):
 
 - https://hellor-rust.lalit143-er.workers.dev/hellor
 - https://onlinelkb.in/hellor — route `onlinelkb.in/hellor*` in
@@ -44,6 +63,7 @@ Deployed (worker `hellor-rust`, version `69e275c7-7a2d-4a22-9d22-c278f52075af`):
 
 ## Files
 
-- `src/lib.rs` — fetch handler / routing
+- `src/lib.rs` — fetch handler / routing / auth gate
+- `src/auth.rs` — `lkb_session` HMAC validation, same scheme as JS worker (unit-tested)
 - `src/timefmt.rs` — pure epoch-millis → UTC conversion (unit-tested)
 - `wrangler.toml` — `worker-build --release` build command
