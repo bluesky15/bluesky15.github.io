@@ -198,6 +198,10 @@ The GitHub Pages build is static; a small Cloudflare Worker serves the private
 admin tool at `onlinelkb.in/login` → `/hello`. Staging (`worker-staging/`) just
 re-exports the same worker code.
 
+> **All workers & login:** see [ARCHITECTURE.md](./ARCHITECTURE.md) for the
+> system/routing diagrams, the Rust `/hellor` worker, session-cookie and
+> lockout details, storage, and secret rotation.
+
 | Path | Purpose |
 |---|---|
 | `worker/src/index.js` | auth/session, notes API, trading-days API, gated image serving |
