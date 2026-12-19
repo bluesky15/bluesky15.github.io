@@ -53,7 +53,7 @@ curl http://localhost:8787/hellor
 npx wrangler deploy
 ```
 
-Deployed (worker `hellor-rust`, version `b334961f-ee00-4c9f-8d32-c460810b5e10`, auth-gated):
+Deployed (worker `hellor-rust`, auth-gated; latest version `4c6a325d-9d62-4c88-8fac-cd7200bc8831`):
 
 - https://hellor-rust.lalit143-er.workers.dev/hellor
 - https://onlinelkb.in/hellor — route `onlinelkb.in/hellor*` in
